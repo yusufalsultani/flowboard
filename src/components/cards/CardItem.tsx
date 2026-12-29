@@ -176,7 +176,7 @@ export function SortableCard({ card, isDone, dragDisabled, onOpen }: SortableCar
         aria-label={`Task: ${card.title}. Press Space to pick up and move, or press Enter to open details.`}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
-        className="cursor-grab touch-manipulation rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:cursor-grabbing"
+        className="stage-card cursor-grab touch-manipulation rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:cursor-grabbing"
       >
         <CardPreview card={card} isDone={isDone} onOpen={onOpen} />
       </div>

@@ -51,7 +51,7 @@ export function ListColumn({
       aria-label={`List ${list.title}`}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        'flex max-h-full w-[85vw] max-w-[19rem] shrink-0 flex-col rounded-2xl bg-slate-100/90 ring-1 ring-slate-200/80 sm:w-80',
+        'stage-column flex max-h-full w-[85vw] max-w-[19rem] shrink-0 flex-col rounded-2xl bg-slate-100/90 ring-1 ring-slate-200/80 sm:w-80',
         isDragging && 'z-20 opacity-80 shadow-lift',
       )}
     >

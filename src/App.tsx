@@ -1,10 +1,11 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { GuestRoute, ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import DashboardLayout from '@/components/layout/DashboardLayout'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import BoardPage from '@/pages/BoardPage'
 import BoardsPage from '@/pages/BoardsPage'
 import DashboardPage from '@/pages/DashboardPage'
+import LandingPage from '@/pages/LandingPage'
 import LoginPage from '@/pages/LoginPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import RecentPage from '@/pages/RecentPage'
@@ -19,6 +20,14 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/"
+          element={
+            <GuestRoute>
+              <LandingPage />
+            </GuestRoute>
+          }
+        />
         <Route
           path="/login"
           element={
@@ -45,7 +54,6 @@ export default function App() {
           <Route path="/boards/:boardId" element={<BoardPage />} />
         </Route>
 
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

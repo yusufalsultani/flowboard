@@ -19,7 +19,7 @@ import {
   horizontalListSortingStrategy,
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
-import { AlertCircle, ArrowLeft, History, Info, RefreshCw, Settings2 } from 'lucide-react'
+import { AlertCircle, ArrowLeft, History, Info, Layers, RefreshCw, Settings2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { ActivityPanel } from '@/components/board/ActivityPanel'
 import { BoardToolbar } from '@/components/board/BoardToolbar'
@@ -32,6 +32,7 @@ import { AddListForm } from '@/components/lists/AddListForm'
 import { ListColumn } from '@/components/lists/ListColumn'
 import { useBoard } from '@/hooks/useBoard'
 import { getBackground } from '@/lib/constants'
+import { cn } from '@/lib/utils'
 import {
   cardOrderChanged,
   groupCardsByList,
@@ -95,6 +96,26 @@ export default function BoardPage() {
 
   const [filters, setFilters] = useState<BoardFilters>(EMPTY_FILTERS)
   const filtersActive = hasActiveFilters(filters)
+
+  const [stage3d, setStage3d] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('flowboard:stage3d') === '1'
+    } catch {
+      return false
+    }
+  })
+
+  const toggleStage3d = () => {
+    setStage3d((previous) => {
+      const next = !previous
+      try {
+        localStorage.setItem('flowboard:stage3d', next ? '1' : '0')
+      } catch {
+        // Storage can be blocked. The toggle still works for this visit.
+      }
+      return next
+    })
+  }
 
   const [activeCardId, setActiveCardId] = useState<string | null>(null)
   const [createInListId, setCreateInListId] = useState<string | null>(null)
@@ -382,6 +403,16 @@ export default function BoardPage() {
             <Button
               variant="white"
               size="sm"
+              onClick={toggleStage3d}
+              aria-pressed={stage3d}
+              aria-label={stage3d ? 'Switch to classic board view' : 'Switch to 3D stage view'}
+            >
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              {stage3d ? 'Classic view' : 'Stage 3D'}
+            </Button>
+            <Button
+              variant="white"
+              size="sm"
               onClick={() => setActivityOpen(true)}
               aria-label="Open activity history"
             >
@@ -426,7 +457,12 @@ export default function BoardPage() {
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
-        <div className="kanban-scroll flex min-h-0 flex-1 items-start gap-4 overflow-x-auto overflow-y-hidden px-4 py-5 sm:px-6">
+        <div
+          className={cn(
+            'kanban-scroll flex min-h-0 flex-1 items-start gap-4 overflow-x-auto overflow-y-hidden px-4 py-5 sm:px-6',
+            stage3d && 'stage-scene',
+          )}
+        >
           {lists.length === 0 && (
             <div className="flex h-full w-full flex-col items-center justify-center gap-4 py-10 text-center">
               <div>
@@ -467,7 +503,7 @@ export default function BoardPage() {
 
         <DragOverlay dropAnimation={{ duration: 180, easing: 'ease' }}>
           {activeDragCard ? (
-            <div className="w-72 rotate-2 cursor-grabbing">
+            <div className={cn('w-72 cursor-grabbing', stage3d ? 'rotate-2 scale-110' : 'rotate-2')}>
               <CardPreview
                 card={activeDragCard}
                 isDone={isCompletionList(

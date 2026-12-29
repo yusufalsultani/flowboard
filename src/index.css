@@ -109,3 +109,58 @@
     scrollbar-color: rgb(165 180 252 / 0.6) transparent;
   }
 }
+
+/* Stage 3D board view. Uses the individual rotate/translate properties so the
+   drag transforms from dnd-kit keep working on the same elements. */
+.stage-scene {
+  perspective: 1400px;
+  perspective-origin: 50% -10%;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(99 102 241 / 0.18), transparent 70%),
+    linear-gradient(to bottom, transparent 55%, rgb(79 70 229 / 0.1));
+}
+
+.stage-scene .stage-column {
+  rotate: x 9deg;
+  transform-origin: 50% 0%;
+  box-shadow: 0 24px 34px -18px rgb(30 27 75 / 0.38);
+  transition:
+    rotate 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.stage-scene .stage-column:hover {
+  rotate: x 4deg;
+}
+
+.stage-scene .stage-card {
+  rotate: x 7deg;
+  transform-origin: 50% 0%;
+  transition:
+    rotate 220ms ease,
+    translate 220ms ease;
+}
+
+.stage-scene .stage-card:hover {
+  rotate: x 0deg;
+  translate: 0 -3px;
+}
+
+/* Small stage mock on the landing page. */
+.stage-preview {
+  perspective: 900px;
+  perspective-origin: 50% 0%;
+}
+
+.stage-preview-column {
+  transform-origin: 50% 0%;
+  rotate: x 10deg;
+}
+
+.stage-preview-column:nth-child(2) {
+  translate: 0 10px;
+}
+
+.stage-preview-column:nth-child(3) {
+  translate: 0 20px;
+}
