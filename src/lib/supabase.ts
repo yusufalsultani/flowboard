@@ -1,6 +1,10 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
+// Accept values like `https://ref.supabase.co`, with or without a trailing
+// slash or `/rest/v1` / `/auth/v1` suffix. The client adds those paths itself.
 const url = import.meta.env.VITE_SUPABASE_URL?.trim()
+  .replace(/\/+$/, '')
+  .replace(/\/(rest|auth)\/v1$/, '')
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
 /**
