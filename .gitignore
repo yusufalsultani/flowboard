@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.*.local
+*.local
+.DS_Store
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+
+# local screenshots
+preview/
